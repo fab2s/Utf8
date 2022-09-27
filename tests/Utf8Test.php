@@ -10,30 +10,23 @@
 namespace fab2s\Utf8\Tests;
 
 use fab2s\Utf8\Utf8;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Class Utf8Test
  */
+#[CoversClass(Utf8::class)]
 class Utf8Test extends TestCase
 {
-    /**
-     * @dataProvider strrposData
-     *
-     * @param string    $haystack
-     * @param string    $needle
-     * @param int|null  $offset
-     * @param int|false $expected
-     */
+    #[DataProvider('strrposData')]
     public function testStrrpos(string $haystack, string $needle, ?int $offset, $expected)
     {
         $this->assertSame($expected, Utf8::strrpos($haystack, $needle, $offset));
     }
 
-    /**
-     * @return array
-     */
-    public function strrposData()
+    public static function strrposData()
     {
         return [
             [
@@ -75,23 +68,13 @@ class Utf8Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider strposData
-     *
-     * @param string    $haystack
-     * @param string    $needle
-     * @param int|null  $offset
-     * @param int|false $expected
-     */
+    #[DataProvider('strposData')]
     public function testStrpos(string $haystack, string $needle, ?int $offset, $expected)
     {
         $this->assertSame($expected, Utf8::strpos($haystack, $needle, $offset));
     }
 
-    /**
-     * @return array
-     */
-    public function strposData()
+    public static function strposData()
     {
         return [
             [
@@ -153,21 +136,13 @@ class Utf8Test extends TestCase
         $this->assertSame($expected, Utf8::strtolower($string));
     }
 
-    /**
-     * @dataProvider ucfirstData
-     *
-     * @param string $string
-     * @param string $expected
-     */
+    #[DataProvider('ucfirstData')]
     public function testUcfirst(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::ucfirst($string));
     }
 
-    /**
-     * @return array
-     */
-    public function ucfirstData()
+    public static function ucfirstData()
     {
         return [
             [
@@ -193,21 +168,13 @@ class Utf8Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider ucwordsData
-     *
-     * @param string $string
-     * @param string $expected
-     */
+    #[DataProvider('ucwordsData')]
     public function testUcwords(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::ucwords($string));
     }
 
-    /**
-     * @return array
-     */
-    public function ucwordsData()
+    public static function ucwordsData()
     {
         return [
             [
@@ -233,22 +200,14 @@ class Utf8Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider hasUtf8Data
-     *
-     * @param string $string
-     * @param bool   $expected
-     */
+    #[DataProvider('hasUtf8Data')]
     public function testHasUtf8(string $string, bool $expected)
     {
         $this->assertSame($expected, Utf8::hasUtf8($string));
         $this->assertTrue(Utf8::isUtf8($string));
     }
 
-    /**
-     * @return array
-     */
-    public function hasUtf8Data()
+    public static function hasUtf8Data()
     {
         return [
             [
@@ -270,12 +229,7 @@ class Utf8Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider ordData
-     *
-     * @param string    $char
-     * @param int|false $expected
-     */
+    #[DataProvider('ordData')]
     public function testOrd(string $char, $expected)
     {
         $num = Utf8::ord($char);
@@ -286,12 +240,7 @@ class Utf8Test extends TestCase
         }
     }
 
-    /**
-     * @dataProvider ordData
-     *
-     * @param string    $char
-     * @param int|false $expected
-     */
+    #[DataProvider('ordData')]
     public function testOrdCompat(string $char, $expected)
     {
         $strLen = strlen($char);
@@ -303,10 +252,7 @@ class Utf8Test extends TestCase
         }
     }
 
-    /**
-     * @return array
-     */
-    public function ordData(): array
+    public static function ordData(): array
     {
         return [
             [
@@ -340,12 +286,7 @@ class Utf8Test extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider chrData
-     *
-     * @param int       $num
-     * @param int|false $expected
-     */
+    #[DataProvider('chrData')]
     public function testChr(int $num, $expected)
     {
         $char = Utf8::chr($num);
@@ -356,10 +297,7 @@ class Utf8Test extends TestCase
         }
     }
 
-    /**
-     * @return array
-     */
-    public function chrData(): array
+    public static function chrData(): array
     {
         return [
             [
@@ -400,21 +338,13 @@ class Utf8Test extends TestCase
         $this->assertSame($expected, Utf8::strlen($string));
     }
 
-    /**
-     * @dataProvider replaceMb4Data
-     *
-     * @param string $string
-     * @param string $expected
-     */
+    #[DataProvider('replaceMb4Data')]
     public function testReplaceMb4(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::replaceMb4($string));
     }
 
-    /**
-     * @return array
-     */
-    public function replaceMb4Data(): array
+    public static function replaceMb4Data(): array
     {
         return [
             // string, expected
