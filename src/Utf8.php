@@ -42,9 +42,9 @@ class Utf8
     /**
      * strrpos
      *
-     * @param string $haystack
-     * @param string $needle
-     * @param int    $offset
+     * @param string   $haystack
+     * @param string   $needle
+     * @param int|null $offset
      *
      * @return int|false
      */
@@ -55,21 +55,22 @@ class Utf8
             return false;
         }
 
-        return mb_strrpos($haystack, $needle, $offset, static::ENC_UTF8);
+        return mb_strrpos($haystack, $needle, (int) $offset, static::ENC_UTF8);
     }
 
     /**
      * strpos
      *
-     * @param string $haystack
-     * @param string $needle
-     * @param int    $offset
+     * @param string   $haystack
+     * @param string   $needle
+     * @param int|null $offset
      *
      * @return int|false
      */
-    public static function strpos(string $haystack, string $needle, $offset = 0)
+    public static function strpos(string $haystack, string $needle, ?int $offset = 0)
     {
-        return mb_strpos($haystack, $needle, $offset, static::ENC_UTF8);
+        // cast as mb_strpos does not accept a null offset since php 8.1
+        return mb_strpos($haystack, $needle, (int) $offset, static::ENC_UTF8);
     }
 
     /**
