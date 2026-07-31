@@ -10,9 +10,11 @@
 namespace fab2s\Utf8\Tests;
 
 use fab2s\Utf8\Utf8;
+use Normalizer;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 
 /**
  * Class Utf8Test
@@ -351,5 +353,50 @@ class Utf8Test extends TestCase
             ['this is a test with an emoji!! 😘 ohoh', 'this is a test with an emoji!!  ohoh'],
             ['this is a test with many 🍵🍶 emoji!! 🍷🍸 ahah', 'this is a test with many  emoji!!  ahah'],
         ];
+    }
+
+    public function test_normalize()
+    {
+        if (! class_exists(Normalizer::class)) {
+            $this->markTestSkipped('ext-intl is required to normalize');
+        }
+
+        Utf8::support();
+        $this->assertTrue(Utf8::normalizerSupport());
+
+        $nfc = "\u{00e9}";  // é as a single code point
+        $nfd = "e\u{0301}"; // e + combining acute accent
+
+        $this->assertSame($nfc, Utf8::normalize($nfd));
+        $this->assertSame($nfc, Utf8::normalize($nfd, Utf8::NORMALIZE_NFC));
+        $this->assertSame($nfd, Utf8::normalize($nfc, Utf8::NORMALIZE_NFD));
+    }
+
+    public function test_normalize_without_normalizer_support()
+    {
+        $nfd = "e\u{0301}";
+
+        $this->assertFalse(Utf8::normalizerSupport(true));
+
+        // without the normalizer, the input is returned untouched
+        $this->assertSame($nfd, Utf8::normalize($nfd));
+
+        Utf8::support();
+        $this->assertSame(class_exists(Normalizer::class), Utf8::normalizerSupport());
+    }
+
+    public function test_ord_and_chr_compat_fallbacks()
+    {
+        // mbstring always provides mb_ord/mb_chr, the compat paths are only
+        // reachable by pretending it does not
+        (new ReflectionProperty(Utf8::class, 'ordSupport'))->setValue(null, false);
+
+        try {
+            $this->assertSame(128536, Utf8::ord('😘'));
+            $this->assertSame('😘', Utf8::chr(128536));
+            $this->assertFalse(Utf8::chr(0x110000));
+        } finally {
+            Utf8::support();
+        }
     }
 }
