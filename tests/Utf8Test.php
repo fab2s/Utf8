@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
 class Utf8Test extends TestCase
 {
     #[DataProvider('strrposData')]
-    public function testStrrpos(string $haystack, string $needle, ?int $offset, $expected)
+    public function test_strrpos(string $haystack, string $needle, ?int $offset, $expected)
     {
         $this->assertSame($expected, Utf8::strrpos($haystack, $needle, $offset));
     }
@@ -69,7 +69,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('strposData')]
-    public function testStrpos(string $haystack, string $needle, ?int $offset, $expected)
+    public function test_strpos(string $haystack, string $needle, ?int $offset, $expected)
     {
         $this->assertSame($expected, Utf8::strpos($haystack, $needle, $offset));
     }
@@ -122,22 +122,22 @@ class Utf8Test extends TestCase
         ];
     }
 
-    public function testStrtoupper()
+    public function test_strtoupper()
     {
         $string   = 'iñtërnâtiônàlizætiøn';
         $expected = 'IÑTËRNÂTIÔNÀLIZÆTIØN';
         $this->assertSame($expected, Utf8::strtoupper($string));
     }
 
-    public function testStrtolower()
+    public function test_strtolower()
     {
-        $string     = 'IÑTËRNÂTIÔNÀLIZÆTIØN';
-        $expected   = 'iñtërnâtiônàlizætiøn';
+        $string   = 'IÑTËRNÂTIÔNÀLIZÆTIØN';
+        $expected = 'iñtërnâtiônàlizætiøn';
         $this->assertSame($expected, Utf8::strtolower($string));
     }
 
     #[DataProvider('ucfirstData')]
-    public function testUcfirst(string $string, string $expected)
+    public function test_ucfirst(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::ucfirst($string));
     }
@@ -169,7 +169,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('ucwordsData')]
-    public function testUcwords(string $string, string $expected)
+    public function test_ucwords(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::ucwords($string));
     }
@@ -201,7 +201,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('hasUtf8Data')]
-    public function testHasUtf8(string $string, bool $expected)
+    public function test_has_utf8(string $string, bool $expected)
     {
         $this->assertSame($expected, Utf8::hasUtf8($string));
         $this->assertTrue(Utf8::isUtf8($string));
@@ -230,7 +230,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('ordData')]
-    public function testOrd(string $char, $expected)
+    public function test_ord(string $char, $expected)
     {
         $num = Utf8::ord($char);
         $this->assertSame($expected, $num);
@@ -241,7 +241,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('ordData')]
-    public function testOrdCompat(string $char, $expected)
+    public function test_ord_compat(string $char, $expected)
     {
         $strLen = strlen($char);
         $num    = Utf8::ordCompat($char, $strLen);
@@ -287,7 +287,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('chrData')]
-    public function testChr(int $num, $expected)
+    public function test_chr(int $num, $expected)
     {
         $char = Utf8::chr($num);
         $this->assertSame($expected, $char);
@@ -331,7 +331,7 @@ class Utf8Test extends TestCase
         ];
     }
 
-    public function testStrlen()
+    public function test_strlen()
     {
         $string   = 'Iñtërnâtiônàlizætiøn';
         $expected = 20;
@@ -339,7 +339,7 @@ class Utf8Test extends TestCase
     }
 
     #[DataProvider('replaceMb4Data')]
-    public function testReplaceMb4(string $string, string $expected)
+    public function test_replace_mb4(string $string, string $expected)
     {
         $this->assertSame($expected, Utf8::replaceMb4($string));
     }

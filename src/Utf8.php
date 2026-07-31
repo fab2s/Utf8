@@ -9,6 +9,8 @@
 
 namespace fab2s\Utf8;
 
+use Normalizer;
+
 /**
  * UTF8 string manipulations
  */
@@ -42,9 +44,6 @@ class Utf8
     /**
      * strrpos
      *
-     * @param string   $haystack
-     * @param string   $needle
-     * @param int|null $offset
      *
      * @return int|false
      */
@@ -61,9 +60,6 @@ class Utf8
     /**
      * strpos
      *
-     * @param string   $haystack
-     * @param string   $needle
-     * @param int|null $offset
      *
      * @return int|false
      */
@@ -75,10 +71,6 @@ class Utf8
 
     /**
      * strtolower
-     *
-     * @param string $string
-     *
-     * @return string
      */
     public static function strtolower(string $string): string
     {
@@ -87,23 +79,12 @@ class Utf8
 
     /**
      * strtoupper
-     *
-     * @param string $string
-     *
-     * @return string
      */
     public static function strtoupper(string $string): string
     {
         return mb_strtoupper($string, static::ENC_UTF8);
     }
 
-    /**
-     * @param string   $string
-     * @param int      $offset
-     * @param int|null $length
-     *
-     * @return string
-     */
     public static function substr(string $string, int $offset, ?int $length = null): string
     {
         return mb_substr($string, $offset, $length === null ? mb_strlen($string, static::ENC_UTF8) : $length, static::ENC_UTF8);
@@ -111,10 +92,6 @@ class Utf8
 
     /**
      * strlen
-     *
-     * @param string $string
-     *
-     * @return int
      */
     public static function strlen(string $string): int
     {
@@ -123,10 +100,6 @@ class Utf8
 
     /**
      * ucfirst
-     *
-     * @param string $string
-     *
-     * @return string
      */
     public static function ucfirst(string $string): string
     {
@@ -140,11 +113,6 @@ class Utf8
         }
     }
 
-    /**
-     * @param string $string
-     *
-     * @return string
-     */
     public static function ucwords(string $string): string
     {
         return mb_convert_case($string, MB_CASE_TITLE, static::ENC_UTF8);
@@ -153,7 +121,6 @@ class Utf8
     /**
      * ord
      *
-     * @param string $chr
      *
      * @return int|false
      */
@@ -173,7 +140,6 @@ class Utf8
     /**
      * chr
      *
-     * @param int $num
      *
      * @return string|false
      */
@@ -198,16 +164,11 @@ class Utf8
      * Default to NFC
      *
      * @see https://stackoverflow.com/a/7934397/7630496
-     *
-     * @param string $string
-     * @param int    $canonicalForm
-     *
-     * @return string
      */
     public static function normalize(string $string, int $canonicalForm = self::NORMALIZE_NFC): string
     {
         if (static::$normalizerSupport) {
-            return \Normalizer::normalize($string, $canonicalForm);
+            return Normalizer::normalize($string, $canonicalForm);
         }
 
         return $string;
@@ -215,10 +176,6 @@ class Utf8
 
     /**
      * tels if a string contains utf8 chars (which may not be valid)
-     *
-     * @param string $string
-     *
-     * @return bool
      */
     public static function hasUtf8(string $string): bool
     {
@@ -227,11 +184,6 @@ class Utf8
         return (bool) preg_match('%(?:[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-\xBF]|[\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}|\xED[\x80-\x9F][\x80-\xBF] |\xF0[\x90-\xBF][\x80-\xBF]{2}|[\xF1-\xF3][\x80-\xBF]{3}|\xF4[\x80-\x8F][\x80-\xBF]{2})+%xs', $string);
     }
 
-    /**
-     * @param string $string
-     *
-     * @return bool
-     */
     public static function isUtf8(string $string): bool
     {
         return (bool) preg_match('//u', $string);
@@ -239,11 +191,6 @@ class Utf8
 
     /**
      * Remove any 4byte multi bit chars, useful to make sure we can insert in utf8-nonMb4 db tables
-     *
-     * @param string $string
-     * @param string $replace
-     *
-     * @return string
      */
     public static function replaceMb4(string $string, string $replace = ''): string
     {
@@ -254,11 +201,6 @@ class Utf8
         )%xs', $replace, $string);
     }
 
-    /**
-     * @param bool $disable
-     *
-     * @return bool
-     */
     public static function normalizerSupport(bool $disable = false): bool
     {
         if ($disable) {
@@ -278,9 +220,6 @@ class Utf8
     }
 
     /**
-     * @param string $chr
-     * @param int    $strLen
-     *
      * @return int|false
      */
     public static function ordCompat(string $chr, int $strLen)
