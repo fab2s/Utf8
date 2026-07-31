@@ -22,14 +22,16 @@ class Utf8
     const ENC_UTF8 = 'UTF-8';
 
     /**
-     * \Normalizer::NFC
+     * \Normalizer::FORM_C
+     * php 8.0 moved intl to the ICU normalization modes,
+     * FORM_C was 4 and FORM_D 2 before that
      */
-    const NORMALIZE_NFC = 4;
+    const NORMALIZE_NFC = 16;
 
     /**
-     * \Normalizer::NFD
+     * \Normalizer::FORM_D
      */
-    const NORMALIZE_NFD = 2;
+    const NORMALIZE_NFD = 4;
 
     /**
      * @var bool
@@ -240,4 +242,8 @@ class Utf8
 }
 
 // OMG a dynamic static anti pattern ^^
+// runs at file load, before per test coverage collection starts,
+// so it can never be reported as covered
+// @codeCoverageIgnoreStart
 Utf8::support();
+// @codeCoverageIgnoreEnd
